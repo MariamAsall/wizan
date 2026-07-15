@@ -307,12 +307,12 @@ This will start the backend, frontend, PostgreSQL/Redis (if included locally), a
 
 | Member | Role | Ownership Area |
 |---|---|---|
-| **Mariam** | Backend Developer | Backend security, AI evaluation, backend integration |
-| **Mohamed** | Frontend / DevOps | Frontend hardening, delivery, infrastructure |
-| **Nada** | Frontend Developer | Frontend |
-| **Mariam** | AI/Backend | Embeddings and ingestion pipeline |
-| **Aml** | Database/Infrastructure | Database and infrastructure |
-| **Samy** | AI/Backend | Retrieval agent and speech-to-text |
+| **Mariam Asal** | Project Lead - Full Stack Developer | Contributed across frontend, backend, database, and AI features |
+| **Mohamed Khaled** | Full Stack Developer | Contributed across frontend, backend, database, and AI featurese |
+| **Nada Ayman** | Full Stack Developer | Contributed across frontend, backend, database, and AI features |
+| **Mariam** | Full Stack Developer | Contributed across frontend, backend, database, and AI features |
+| **Aml Osama** | Full Stack Developer | Contributed across frontend, backend, database, and AI features |
+| **Ahmed Samy** | Full Stack Developer | Contributed across frontend, backend, database, and AI features |
 
 ---
 
