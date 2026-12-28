@@ -1,0 +1,50 @@
+name: Keep Streamlit demo awake
+
+# Streamlit Community Cloud apps sleep after 12 hours without a visitor. This opens the app
+# in a real browser every 8 hours and wakes it if needed. Runs only when the
+# repository variable STREAMLIT_URL is set.
+
+on:
+  schedule:
+    - cron: "17 */8 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  visit:
+    if: vars.STREAMLIT_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm init -y && npm install playwright && npx playwright install --with-deps chromium
+      - env:
+          APP_URL: ${{ vars.STREAMLIT_URL }}
+        run: |
+          cat > visit.js <<'JS'
+          const { chromium } = require("playwright");
+          (async () => {
+            const browser = await chromium.launch();
+            const page = await browser.newPage();
+            await page.goto(process.env.APP_URL, { timeout: 120000 });
+            await page.waitForTimeout(10000);
+            const wake = page.getByRole("button", { name: /get this app back up/i });
+            if (await wake.count()) await wake.click();
+            // The app can load in the page itself or inside a frame.
+            const deadline = Date.now() + 240000;
+            while (Date.now() < deadline) {
+              for (const frame of page.frames()) {
+                if (await frame.getByText("Open full screen").count().catch(() => 0)) {
+                  console.log("The app is awake.");
+                  return browser.close();
+                }
+              }
+              await page.waitForTimeout(3000);
+            }
+            throw new Error("The app did not load.");
+          })().catch((error) => { console.error(error); process.exit(1); });
+          JS
+          node visit.js
