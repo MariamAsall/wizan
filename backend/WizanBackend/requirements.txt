@@ -102,7 +102,7 @@ webencodings==0.5.1
 websockets==15.0.1
 xxhash==3.7.0
 zstandard==0.25.0
-sentry_sdk
+sentry-sdk>=2,<3
 django_extensions
 channels
 channels-redis>=4.0.0

@@ -1,0 +1,170 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "question_text_en": "How many hours did you sleep last night?",
+      "question_text_ar": "كم ساعة نمت الليلة الماضية؟"
+    },
+    {
+      "id": "q2",
+      "question_text_en": "How was the quality of your sleep?",
+      "question_text_ar": "كيف كانت جودة نومك؟"
+    },
+    {
+      "id": "q3",
+      "question_text_en": "How stressed do you feel right now?",
+      "question_text_ar": "ما مدى شعورك بالتوتر الآن؟",
+      "reversed": true
+    },
+    {
+      "id": "q4",
+      "question_text_en": "How is your energy level this morning?",
+      "question_text_ar": "كيف مستوى طاقتك هذا الصباح؟"
+    },
+    {
+      "id": "q5",
+      "question_text_en": "How well can you focus today?",
+      "question_text_ar": "ما مدى قدرتك على التركيز اليوم؟"
+    },
+    {
+      "id": "q6",
+      "question_text_en": "How is your overall mood?",
+      "question_text_ar": "كيف مزاجك العام؟"
+    }
+  ],
+  "past_scores": [
+    64,
+    48,
+    71,
+    55
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "name": "Finish database normalization assignment",
+      "priority": "high",
+      "due_in_days": 1
+    },
+    {
+      "id": 2,
+      "name": "Revise operating systems: CPU scheduling",
+      "priority": "high",
+      "due_in_days": 3
+    },
+    {
+      "id": 3,
+      "name": "Write the introduction of the graduation report",
+      "priority": "medium",
+      "due_in_days": 5
+    },
+    {
+      "id": 4,
+      "name": "Solve two linear algebra problem sets",
+      "priority": "medium",
+      "due_in_days": 7
+    },
+    {
+      "id": 5,
+      "name": "Organize lecture notes",
+      "priority": "low",
+      "due_in_days": null
+    },
+    {
+      "id": 6,
+      "name": "Reply to the study group",
+      "priority": "low",
+      "due_in_days": 0
+    }
+  ],
+  "documents": [
+    "operating-systems-ch5.pdf",
+    "database-design-notes.pdf"
+  ],
+  "briefings": {
+    "en": {
+      "high_load": "Today looks heavy, and that is okay. Pick one small task, do it gently, and give yourself permission to rest. Start with the easiest item on your list.",
+      "medium_load": "You have a steady amount of energy today. Work in focused blocks with short breaks, and finish the most urgent task before moving on. Start with whatever is due soonest.",
+      "low_load": "You are rested and sharp today, so it is a good day for deep work. Take your hardest task first while your focus is at its best, then use the momentum for the rest."
+    },
+    "ar": {
+      "high_load": "يبدو أن اليوم ثقيل، ولا بأس بذلك. اختر مهمة صغيرة واحدة، وأنجزها بهدوء، وامنح نفسك وقتًا للراحة. ابدأ بأسهل مهمة في قائمتك.",
+      "medium_load": "طاقتك اليوم متوازنة. اعمل على فترات تركيز مع استراحات قصيرة، وأنهِ المهمة الأكثر إلحاحًا قبل الانتقال إلى غيرها. ابدأ بما موعده أقرب.",
+      "low_load": "أنت مرتاح ومركز اليوم، وهو وقت مناسب للعمل العميق. ابدأ بأصعب مهمة وأنت في أفضل تركيز، ثم أكمل الباقي."
+    }
+  },
+  "steps": {
+    "1": [
+      "List every attribute and its functional dependencies",
+      "Bring the tables to 1NF, then 2NF",
+      "Remove transitive dependencies to reach 3NF",
+      "Draw the final schema with its keys",
+      "Check the result against the assignment brief"
+    ],
+    "2": [
+      "Re-read the summary of FCFS, SJF and Round Robin",
+      "Draw a Gantt chart for one worked example",
+      "Compute average waiting and turnaround time",
+      "Compare the algorithms in a small table",
+      "Answer three past exam questions"
+    ],
+    "3": [
+      "Write one sentence that states the problem",
+      "Add the context a reader needs",
+      "Describe the approach in one paragraph",
+      "Read it aloud and shorten it"
+    ],
+    "4": [
+      "Review the matching lecture examples",
+      "Solve the first problem set",
+      "Take a ten-minute break",
+      "Solve the second problem set and check answers"
+    ],
+    "5": [
+      "Collect the notes in one folder",
+      "Rename the files by course and week",
+      "Mark the topics that still need work"
+    ],
+    "6": [
+      "Read the unread messages",
+      "Answer the open questions",
+      "Agree on the next meeting time"
+    ]
+  },
+  "chat": [
+    {
+      "match": "round robin|quantum|جدولة",
+      "answer": "**Round Robin** gives each ready process a fixed time slice, called the *quantum*, and then moves it to the back of the queue.\n\n- A **small** quantum improves response time but adds context-switch overhead.\n- A **large** quantum behaves like First-Come, First-Served.",
+      "sources": [
+        {
+          "source": "operating-systems-ch5.pdf",
+          "page": 12
+        },
+        {
+          "source": "operating-systems-ch5.pdf",
+          "page": 13
+        }
+      ]
+    },
+    {
+      "match": "deadlock",
+      "answer": "A **deadlock** needs four conditions at the same time:\n\n- Mutual exclusion\n- Hold and wait\n- No preemption\n- Circular wait\n\nBreaking any one of them prevents it.",
+      "sources": [
+        {
+          "source": "operating-systems-ch5.pdf",
+          "page": 27
+        }
+      ]
+    },
+    {
+      "match": "3nf|normal|third",
+      "answer": "A table is in **third normal form (3NF)** when it is in 2NF and no non-key column depends on another non-key column. If `student → department → building`, move `department → building` into its own table.",
+      "sources": [
+        {
+          "source": "database-design-notes.pdf",
+          "page": 8
+        }
+      ]
+    }
+  ],
+  "chat_fallback": "This demo has no live AI model, so it can only answer a few prepared questions. Try:\n\n- What is Round Robin scheduling?\n- What causes a deadlock?\n- What is third normal form (3NF)?"
+}

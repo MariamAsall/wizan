@@ -213,7 +213,7 @@ export default function Profile() {
       await api.delete("/auth/me/")
       notify.success("Account deleted successfully")
       localStorage.clear()
-      window.location.href = "/login"
+      window.location.href = `${import.meta.env.BASE_URL}login`
     } catch (err) {
       console.error(err)
       notify.error("Failed to delete account")

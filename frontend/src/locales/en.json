@@ -1,5 +1,10 @@
 {
   "wizan": "Wizān",
+  "demo": {
+    "notice": "Demo: sample data, with pre-written AI replies.",
+    "enter": "Enter the demo",
+    "reset": "Reset demo"
+  },
   "nav": {
     "quiz": "Quiz",
     "result": "Score Result",

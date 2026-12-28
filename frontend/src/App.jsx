@@ -1,5 +1,4 @@
-import { useState } from 'react'
-import './App.css'
+import { lazy, Suspense } from 'react'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -24,6 +23,11 @@ import ResetPasswordPage from './pages/ResetPasswordPage';
 import ProtectedRoute from './components/ProtectedRoute'
 import LandingPage from './pages/LandingPage'
 import PublicLayout from './layouts/PublicLayout';
+
+const DemoBanner =
+  import.meta.env.VITE_DEMO_MODE === "true"
+    ? lazy(() => import("./demo/DemoBanner"))
+    : null
 
 function App() {
   const { i18n } = useTranslation()
@@ -54,7 +58,7 @@ function App() {
         }}
       />
 
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
 
 {/* Public routes — navbar with no links */}
@@ -80,6 +84,7 @@ function App() {
   </Route>
 </Route>
 </Routes>
+      {DemoBanner && <Suspense><DemoBanner /></Suspense>}
    
     </BrowserRouter>
     </>

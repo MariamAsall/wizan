@@ -1,10 +1,16 @@
 import axios from "axios";
 
-const BASE_URL = "http://127.0.0.1:8000/api";
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000/api";
 
 const api = axios.create({
   baseURL: BASE_URL,
 });
+
+// Static demo build: answer requests in the browser instead of calling the API.
+if (import.meta.env.VITE_DEMO_MODE === "true") {
+  api.defaults.adapter = async (config) =>
+    (await import("../demo/adapter")).default(config);
+}
 
 let isRefreshing = false;
 let failedQueue = [];
@@ -107,7 +113,7 @@ const handleLogout = () => {
   localStorage.removeItem("access_token");
   localStorage.removeItem("refresh_token");
   localStorage.removeItem("user");
-  window.location.href = "/login";
+  window.location.href = `${import.meta.env.BASE_URL}login`;
 };
 
 export default api;
