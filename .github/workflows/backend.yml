@@ -37,6 +37,8 @@ jobs:
           DB_PORT: ${{ secrets.DB_PORT }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          SBG_API_KEY: ci-placeholder
+          SBG_BASE_URL: http://localhost
         run: |
           cd backend/WizanBackend
           python manage.py check
