@@ -16,7 +16,7 @@ def send_welcome_email(user):
 )
     
 def send_reset_email(user, token, uid):
-    reset_link = f"http://localhost:5173/reset-password?token={token}&uid={uid}"
+    reset_link = f"{settings.FRONTEND_URL}/reset-password?token={token}&uid={uid}"
     
     html = render_to_string("emails/reset.html", {
         "name": user.first_name or user.username,

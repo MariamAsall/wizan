@@ -19,6 +19,10 @@ class QuizQuestion(models.Model):
     question_type = models.CharField(max_length=20, choices=QUESTION_TYPES)
     weight = models.IntegerField(default=1)
     is_active = models.BooleanField(default=True)
+    is_reversed = models.BooleanField(
+        default=False,
+        help_text="Turn on when a high answer means lower capacity, such as stress.",
+    )
 
     def __str__(self):
         return self.question_text_en

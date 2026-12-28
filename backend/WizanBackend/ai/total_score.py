@@ -27,6 +27,7 @@ def calculate_total_score(user, quiz_score=None) -> dict:
     # quiz score IS the final score — simple and honest
     if is_first_time:
         final = quiz_score if quiz_score is not None else 50
+        note  = "first_time"
 
     # ── CASE 2: User skipped quiz today ─────────────────────
     # carry yesterday's score forward with a small decay

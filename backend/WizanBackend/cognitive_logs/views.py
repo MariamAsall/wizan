@@ -196,7 +196,8 @@ class SubmitQuizAPIView(APIView):
                             status=status.HTTP_400_BAD_REQUEST
                         )
 
-                    total_score += value * question.weight
+                    points = 6 - value if question.is_reversed else value
+                    total_score += points * question.weight
                     max_score += 5 * question.weight
 
                 elif question.question_type == "yes_no":
@@ -211,7 +212,8 @@ class SubmitQuizAPIView(APIView):
 
                     value = 1 if answer_value.lower() == "yes" else 0
 
-                    total_score += value * question.weight
+                    points = 1 - value if question.is_reversed else value
+                    total_score += points * question.weight
                     max_score += question.weight
 
             except (ValueError, TypeError):

@@ -13,8 +13,13 @@ from ai.total_score import calculate_total_score
 from ai.task_regulator_tools import get_tasks
 from ai.task_regulator_limits import apply_limits
 from ai.agents.planning_agent import run_planning_agent
+from audit_logs.models import AuditLog
+from audit_logs.utils import log_action
 from datetime import datetime, timedelta, time 
 from django.utils import timezone
+
+PLAN_DAY_ACTION = "PLAN_DAY"
+MAX_PLANS_PER_DAY = 2
 
 # deadline reminder helper function
 def schedule_deadline_reminder(task, user):
@@ -181,15 +186,14 @@ class TaskViewSet(viewsets.ModelViewSet):
         message = request.data.get("message", "Show me what I can do today")
         session_id = request.data.get("session_id", None)
 
-        #  check how many times user regulated today 
-        today = timezone.now().date()
-        regulated_count = TaskLog.objects.filter(
-            task__user=user,
-            new_status="allowed",
-            changed_at__date=today
-        ).values('task').distinct().count()
+        # Count today's finished plans, not the tasks in them.
+        plans_today = AuditLog.objects.filter(
+            user=user,
+            action=PLAN_DAY_ACTION,
+            created_at__date=timezone.localdate(),
+        ).count()
 
-        if regulated_count >= 2:
+        if plans_today >= MAX_PLANS_PER_DAY:
             allowed = Task.objects.filter(user=user, status="allowed")
             postponed = Task.objects.filter(user=user, status="postponed")
 
@@ -234,6 +238,8 @@ class TaskViewSet(viewsets.ModelViewSet):
                 new_status="allowed",
                 reason="Approved by Task Regulator Agent"
             )
+
+        log_action(user, PLAN_DAY_ACTION)
 
         create_notification(
             user=user,

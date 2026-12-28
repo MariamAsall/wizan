@@ -11,9 +11,11 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 import os
+import warnings
 from dotenv import load_dotenv
 
 from pathlib import Path
+from django.core.management.utils import get_random_secret_key
 import sentry_sdk
 from sentry_sdk.integrations.django import DjangoIntegration
 
@@ -29,12 +31,21 @@ load_dotenv()
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-idr$oh3z#zqee-@#xdac-mm$cv+k)jmv^o%(6$@y!1ml8s1z*k'
+# Without DJANGO_SECRET_KEY, each start uses a new random key, which signs everyone out.
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
+if not SECRET_KEY:
+    SECRET_KEY = get_random_secret_key()
+    warnings.warn("DJANGO_SECRET_KEY is not set, so users are signed out at every restart.")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv("DJANGO_DEBUG", "false").lower() == "true"
+
+# Address of the frontend, used in emails and allowed to call the API.
+FRONTEND_URL = (os.getenv("FRONTEND_URL") or "http://localhost:5173").rstrip("/")
 
 ALLOWED_HOSTS = ['localhost', '127.0.0.1', '0.0.0.0', 'backend']
+# Comma-separated extra hosts, such as "api.example.com".
+ALLOWED_HOSTS += [h.strip() for h in os.getenv("DJANGO_ALLOWED_HOSTS", "").split(",") if h.strip()]
 
 
 # Application definition
@@ -218,6 +229,8 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
 
 ]
+if FRONTEND_URL not in CORS_ALLOWED_ORIGINS:
+    CORS_ALLOWED_ORIGINS.append(FRONTEND_URL)
 CORS_ALLOW_CREDENTIALS = True
 
 # settings.py

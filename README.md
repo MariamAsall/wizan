@@ -82,7 +82,7 @@ wizan/
 │   ├── voice_logs/       # transcription and voice plans
 │   ├── quiz/  users/  notifications/  emails/  feedback/  audit_logs/
 │   └── WizanBackend/     # settings, URLs, Celery
-├── streamlit_demo/       # Python version of the demo
+├── streamlit_demo/       # Streamlit page that shows the demo
 ├── frontend/src/
 │   ├── pages/  components/  layouts/  locales/  api/
 │   └── demo/             # in-browser backend for the demo build
@@ -104,7 +104,7 @@ npm run dev:demo
 
 ### Streamlit demo
 
-A smaller Python version of the demo, with the check-in, daily plan and study chat. It needs Python 3.12 and no keys.
+A small Streamlit page that shows the GitHub Pages demo, for hosting it on Streamlit.
 
 ```bash
 pip install -r streamlit_demo/requirements.txt
@@ -127,7 +127,7 @@ Needs Docker, Node.js 22, a PostgreSQL database with the `vector` extension enab
    docker compose exec backend python manage.py createsuperuser
    ```
 
-3. Open `http://localhost:8000/admin/` and add the six check-in questions of type "Scale 1-5", in this order: hours of sleep, sleep quality, stress, energy, focus, mood. The repository does not include them.
+3. Open `http://localhost:8000/admin/` and add the six check-in questions of type "Scale 1-5", in this order: hours of sleep, sleep quality, stress, energy, focus, mood. For the stress question, also turn on **Is reversed**, so that high stress lowers the score. The repository does not include them.
 4. Start the frontend and open `http://localhost:5173`:
 
    ```bash
@@ -145,12 +145,16 @@ API documentation is at `http://localhost:8000/api/schema/` (OpenAPI).
 cd backend/WizanBackend
 pip install -r requirements.txt pytest
 python -m pytest ai/tests
+python manage.py test    # needs the database settings
 ```
 
 ## Environment variables
 
 | Variable | Used for |
 |---|---|
+| `DJANGO_SECRET_KEY` | Signs logins. Use a long random value and keep it private |
+| `DJANGO_DEBUG` | Set to `true` only on your own computer |
+| `DJANGO_ALLOWED_HOSTS`, `FRONTEND_URL` | When hosted: the backend host names and the frontend address |
 | `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT` | PostgreSQL connection |
 | `SBG_API_KEY`, `SBG_BASE_URL` | LLM gateway (required at startup) |
 | `SBG_PRIMARY_MODEL_ID`, `SBG_FALLBACK_MODEL_ID` | Optional model overrides |
